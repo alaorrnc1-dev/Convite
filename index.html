@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PapelariaViva — Convites Digitais Estilo Papelaria &amp; RSVP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-editorial {
+      font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    }
+
+    .font-classic-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Estilos de papelaria inspirados na imagem */
+    body[data-stationery="ivory_botanical"] {
+      --bg-desk: #efeae2;
+      --paper-bg: #fbf8f3;
+      --paper-ink: #2c241d;
+      --paper-muted: #6e6256;
+      --accent: #b0894c;
+      --accent-soft: rgba(176, 137, 76, 0.14);
+      --frame-border: rgba(176, 137, 76, 0.45);
+    }
+
+    body[data-stationery="navy_gold"] {
+      --bg-desk: #0d1628;
+      --paper-bg: #111d36;
+      --paper-ink: #f8fafc;
+      --paper-muted: #cbd5e1;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --frame-border: rgba(234, 179, 8, 0.55);
+    }
+
+    body[data-stationery="royal_floral"] {
+      --bg-desk: #f4efe8;
+      --paper-bg: #fffdf9;
+      --paper-ink: #29221e;
+      --paper-muted: #6b5f58;
+      --accent: #c59b3c;
+      --accent-soft: rgba(197, 155, 60, 0.14);
+      --frame-border: rgba(197, 155, 60, 0.45);
+    }
+
+    body[data-stationery="blush_fifteen"] {
+      --bg-desk: #f6e7e9;
+      --paper-bg: #fdf5f6;
+      --paper-ink: #381e24;
+      --paper-muted: #7a4c56;
+      --accent: #d46a7e;
+      --accent-soft: rgba(212, 106, 126, 0.14);
+      --frame-border: rgba(212, 106, 126, 0.45);
+    }
+
+    body[data-stationery="sakura_classic"] {
+      --bg-desk: #f2ece6;
+      --paper-bg: #fcfaf7;
+      --paper-ink: #2a2421;
+      --paper-muted: #695e58;
+      --accent: #c28868;
+      --accent-soft: rgba(194, 136, 104, 0.14);
+      --frame-border: rgba(194, 136, 104, 0.45);
+    }
+
+    body[data-stationery="balloon_celebration"] {
+      --bg-desk: #f8ecef;
+      --paper-bg: #fff9fa;
+      --paper-ink: #361d25;
+      --paper-muted: #754a58;
+      --accent: #db7093;
+      --accent-soft: rgba(219, 112, 147, 0.15);
+      --frame-border: rgba(219, 112, 147, 0.45);
+    }
+
+    body[data-stationery="indigo_roses"] {
+      --bg-desk: #e8ecf4;
+      --paper-bg: #f8fafe;
+      --paper-ink: #1b2845;
+      --paper-muted: #526282;
+      --accent: #25417a;
+      --accent-soft: rgba(37, 65, 122, 0.12);
+      --frame-border: rgba(37, 65, 122, 0.38);
+    }
+
+    body[data-stationery="graduation_gala"] {
+      --bg-desk: #ecebe4;
+      --paper-bg: #faf9f4;
+      --paper-ink: #22252a;
+      --paper-muted: #5c626d;
+      --accent: #9c7a3c;
+      --accent-soft: rgba(156, 122, 60, 0.14);
+      --frame-border: rgba(156, 122, 60, 0.45);
+    }
+
+    /* Modelos extras de papelaria (9 a 20+) */
+    body[data-stationery="sage_eucalyptus"] {
+      --bg-desk: #e8efe9;
+      --paper-bg: #f7faf7;
+      --paper-ink: #1e3126;
+      --paper-muted: #536b5d;
+      --accent: #4f7d63;
+      --accent-soft: rgba(79, 125, 99, 0.14);
+      --frame-border: rgba(79, 125, 99, 0.42);
+    }
+
+    body[data-stationery="burgundy_velvet"] {
+      --bg-desk: #240c14;
+      --paper-bg: #33111c;
+      --paper-ink: #fdf2f5;
+      --paper-muted: #e2b8c6;
+      --accent: #e5b567;
+      --accent-soft: rgba(229, 181, 103, 0.16);
+      --frame-border: rgba(229, 181, 103, 0.5);
+    }
+
+    body[data-stationery="champagne_pearl"] {
+      --bg-desk: #f3eee6;
+      --paper-bg: #fdfbf7;
+      --paper-ink: #322a21;
+      --paper-muted: #746657;
+      --accent: #bfa065;
+      --accent-soft: rgba(191, 160, 101, 0.15);
+      --frame-border: rgba(191, 160, 101, 0.48);
+    }
+
+    body[data-stationery="lavender_dream"] {
+      --bg-desk: #efeaf6;
+      --paper-bg: #faf8fd;
+      --paper-ink: #281f38;
+      --paper-muted: #65587c;
+      --accent: #8b6bbf;
+      --accent-soft: rgba(139, 107, 191, 0.14);
+      --frame-border: rgba(139, 107, 191, 0.42);
+    }
+
+    body[data-stationery="terracotta_boho"] {
+      --bg-desk: #f5eae3;
+      --paper-bg: #fcf6f2;
+      --paper-ink: #382117;
+      --paper-muted: #7a5242;
+      --accent: #c86d44;
+      --accent-soft: rgba(200, 109, 68, 0.14);
+      --frame-border: rgba(200, 109, 68, 0.45);
+    }
+
+    body[data-stationery="emerald_crown"] {
+      --bg-desk: #091d17;
+      --paper-bg: #0f2921;
+      --paper-ink: #f0fdf8;
+      --paper-muted: #b5dfd0;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.16);
+      --frame-border: rgba(212, 175, 55, 0.52);
+    }
+
+    body[data-stationery="powder_blue_baby"] {
+      --bg-desk: #e9f0f7;
+      --paper-bg: #f8fbfe;
+      --paper-ink: #1b2f45;
+      --paper-muted: #536e8a;
+      --accent: #4c86b8;
+      --accent-soft: rgba(76, 134, 184, 0.14);
+      --frame-border: rgba(76, 134, 184, 0.42);
+    }
+
+    body[data-stationery="peach_sorbet"] {
+      --bg-desk: #f8ece4;
+      --paper-bg: #fff9f5;
+      --paper-ink: #3a2319;
+      --paper-muted: #7c5442;
+      --accent: #e08256;
+      --accent-soft: rgba(224, 130, 86, 0.15);
+      --frame-border: rgba(224, 130, 86, 0.45);
+    }
+
+    body[data-stationery="obsidian_monogram"] {
+      --bg-desk: #111318;
+      --paper-bg: #181b22;
+      --paper-ink: #f8fafc;
+      --paper-muted: #cbd5e1;
+      --accent: #d8b467;
+      --accent-soft: rgba(216, 180, 103, 0.15);
+      --frame-border: rgba(216, 180, 103, 0.5);
+    }
+
+    body[data-stationery="olive_crest"] {
+      --bg-desk: #eef0e6;
+      --paper-bg: #fafbf6;
+      --paper-ink: #2b2f1f;
+      --paper-muted: #656c4f;
+      --accent: #7a8446;
+      --accent-soft: rgba(122, 132, 70, 0.14);
+      --frame-border: rgba(122, 132, 70, 0.44);
+    }
+
+    body[data-stationery="rose_quartz_script"] {
+      --bg-desk: #f7e9ed;
+      --paper-bg: #fef7f9;
+      --paper-ink: #3b1e28;
+      --paper-muted: #7c4d5e;
+      --accent: #cf6b8c;
+      --accent-soft: rgba(207, 107, 140, 0.15);
+      --frame-border: rgba(207, 107, 140, 0.45);
+    }
+
+    body[data-stationery="antique_parchment"] {
+      --bg-desk: #ede4d3;
+      --paper-bg: #f9f4ea;
+      --paper-ink: #332719;
+      --paper-muted: #725d45;
+      --accent: #9e7338;
+      --accent-soft: rgba(158, 115, 56, 0.15);
+      --frame-border: rgba(158, 115, 56, 0.46);
+    }
+
+    body {
+      background-color: var(--bg-desk);
+      color: var(--paper-ink);
+    }
+
+    .stationery-sheet {
+      background-color: var(--paper-bg);
+      color: var(--paper-ink);
+      border: 1px solid var(--frame-border);
+      box-shadow: 0 22px 55px -18px rgba(15, 23, 42, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .stationery-inner-frame {
+      border: 1px solid var(--frame-border);
+      transition: all 0.25s ease;
+    }
+
+    .stationery-muted {
+      color: var(--paper-muted);
+    }
+
+    .st-accent-text {
+      color: var(--accent);
+    }
+
+    .st-accent-bg {
+      background-color: var(--accent);
+    }
+
+    .st-accent-soft {
+      background-color: var(--accent-soft);
+    }
+
+    .st-accent-border {
+      border-color: var(--frame-border);
+    }
+
+    /* 20 Modelos de Estilo de Cartão / Moldura */
+    body[data-card-style="double_filigree"] .stationery-inner-frame {
+      border-width: 2px;
+      outline: 1px solid var(--frame-border);
+      outline-offset: 5px;
+    }
+
+    body[data-card-style="gold_foil_frame"] .stationery-sheet {
+      border: 2px solid var(--accent);
+      box-shadow: 0 24px 60px -15px var(--accent-soft), 0 0 0 1px var(--frame-border);
+    }
+
+    body[data-card-style="corner_brackets"] .stationery-inner-frame {
+      border: none;
+      box-shadow:
+        inset 14px 14px 0 -12px var(--accent),
+        inset -14px -14px 0 -12px var(--accent);
+    }
+
+    body[data-card-style="dashed_atelier"] .stationery-inner-frame {
+      border: 1.5px dashed var(--accent);
+    }
+
+    body[data-card-style="dotted_keep"] .stationery-inner-frame {
+      border: 2px dotted var(--accent);
+    }
+
+    body[data-card-style="arch_top"] .stationery-sheet {
+      border-top-left-radius: 140px;
+      border-top-right-radius: 140px;
+    }
+
+    body[data-card-style="arch_inner"] .stationery-inner-frame {
+      border-top-left-radius: 120px;
+      border-top-right-radius: 120px;
+    }
+
+    body[data-card-style="chamfer_corners"] .stationery-sheet {
+      border-radius: 12px 48px 12px 48px;
+    }
+
+    body[data-card-style="ribbon_top"] .stationery-sheet {
+      border-top: 6px solid var(--accent);
+    }
+
+    body[data-card-style="side_bars"] .stationery-inner-frame {
+      border-top: none;
+      border-bottom: none;
+      border-left: 3px solid var(--accent);
+      border-right: 3px solid var(--accent);
+    }
+
+    body[data-card-style="top_bottom_rule"] .stationery-inner-frame {
+      border-left: none;
+      border-right: none;
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    body[data-card-style="deckle_shadow"] .stationery-sheet {
+      box-shadow: 10px 10px 0px var(--accent-soft), 0 24px 50px -18px rgba(15, 23, 42, 0.25);
+    }
+
+    body[data-card-style="elevated_soft"] .stationery-sheet {
+      box-shadow: 0 30px 65px -20px rgba(15, 23, 42, 0.34);
+    }
+
+    body[data-card-style="minimal_flat"] .stationery-sheet {
+      box-shadow: none;
+    }
+
+    body[data-card-style="glass_vellum"] .stationery-sheet {
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.28);
+    }
+
+    body[data-card-style="wax_seal_accent"] .stationery-sheet {
+      border: 1.5px solid var(--frame-border);
+      box-shadow: inset 0 0 0 6px var(--accent-soft);
+    }
+
+    body[data-card-style="editorial_serif"] .stationery-inner-frame {
+      border-radius: 6px;
+      border-width: 1.5px;
+    }
+
+    body[data-card-style="botanical_pill"] .stationery-sheet {
+      border-radius: 44px;
+    }
+
+    body[data-card-style="royal_crest_frame"] .stationery-inner-frame {
+      border: 2px solid var(--frame-border);
+      box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px var(--frame-border);
+    }
+
+    /* 20 Modelos de Fundo / Textura de Página */
+    body[data-paper-texture="linen"] .stationery-sheet {
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+
+    body[data-paper-texture="glitter"] .stationery-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--accent) 1.15px, transparent 1.25px);
+      background-size: 24px 24px;
+      opacity: 0.14;
+      border-radius: inherit;
+    }
+
+    body[data-paper-texture="crosshatch"] .bg-desk-pattern {
+      opacity: 0.14;
+      background-image:
+        repeating-linear-gradient(45deg, var(--accent) 0, var(--accent) 1px, transparent 0, transparent 22px),
+        repeating-linear-gradient(-45deg, var(--accent) 0, var(--accent) 1px, transparent 0, transparent 22px);
+    }
+
+    body[data-paper-texture="polka_dots"] .bg-desk-pattern {
+      opacity: 0.18;
+      background-image: radial-gradient(var(--accent) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    body[data-paper-texture="micro_grid"] .bg-desk-pattern {
+      opacity: 0.13;
+      background-image:
+        linear-gradient(to right, var(--accent) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--accent) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    body[data-paper-texture="diagonal_stripes"] .bg-desk-pattern {
+      opacity: 0.12;
+      background-image: repeating-linear-gradient(
+        135deg,
+        var(--accent) 0,
+        var(--accent) 1.5px,
+        transparent 0,
+        transparent 18px
+      );
+    }
+
+    body[data-paper-texture="herringbone_wave"] .bg-desk-pattern {
+      opacity: 0.15;
+      background-image: radial-gradient(circle at 12px 12px, var(--accent) 2px, transparent 2.2px);
+      background-size: 24px 24px;
+    }
+
+    body[data-paper-texture="aurora_wash"] .bg-desk-pattern {
+      opacity: 0.25;
+      background-image:
+        radial-gradient(circle at 18% 22%, var(--accent) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, var(--accent) 0%, transparent 48%);
+      filter: blur(36px);
+    }
+
+    body[data-paper-texture="watercolor_bloom"] .bg-desk-pattern {
+      opacity: 0.22;
+      background-image:
+        radial-gradient(circle at 12% 75%, var(--accent) 0%, transparent 38%),
+        radial-gradient(circle at 88% 20%, var(--accent) 0%, transparent 42%);
+      filter: blur(28px);
+    }
+
+    body[data-paper-texture="confetti_gold"] .bg-desk-pattern {
+      opacity: 0.2;
+      background-image:
+        radial-gradient(var(--accent) 1.6px, transparent 1.6px),
+        radial-gradient(var(--accent) 1.2px, transparent 1.2px);
+      background-size: 34px 34px;
+      background-position: 0 0, 17px 17px;
+    }
+
+    body[data-paper-texture="botanical_vines"] .bg-desk-pattern {
+      opacity: 0.14;
+      background-image: radial-gradient(var(--accent) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+    }
+
+    body[data-paper-texture="chamfer_lattice"] .bg-desk-pattern {
+      opacity: 0.13;
+      background-image:
+        linear-gradient(30deg, var(--accent) 12%, transparent 12.5%, transparent 87%, var(--accent) 87.5%, var(--accent)),
+        linear-gradient(150deg, var(--accent) 12%, transparent 12.5%, transparent 87%, var(--accent) 87.5%, var(--accent)),
+        linear-gradient(60deg, var(--accent-soft) 25%, transparent 25.5%, transparent 75%, var(--accent-soft) 75%, var(--accent-soft));
+      background-size: 40px 70px;
+    }
+
+    body[data-paper-texture="soft_damask"] .bg-desk-pattern {
+      opacity: 0.16;
+      background-image: radial-gradient(var(--accent) 1px, transparent 1px), radial-gradient(var(--accent) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    body[data-paper-texture="starlight_dust"] .bg-desk-pattern {
+      opacity: 0.22;
+      background-image: radial-gradient(var(--accent) 1.3px, transparent 1.3px);
+      background-size: 30px 30px;
+    }
+
+    body[data-paper-texture="pastel_rings"] .bg-desk-pattern {
+      opacity: 0.15;
+      background-image: radial-gradient(circle, transparent 9px, var(--accent) 9.5px, var(--accent) 10.5px, transparent 11px);
+      background-size: 48px 48px;
+    }
+
+    body[data-paper-texture="zen_lines"] .bg-desk-pattern {
+      opacity: 0.13;
+      background-image: repeating-linear-gradient(
+        0deg,
+        var(--accent) 0,
+        var(--accent) 1px,
+        transparent 0,
+        transparent 16px
+      );
+    }
+
+    body[data-paper-texture="champagne_mist"] .bg-desk-pattern {
+      opacity: 0.24;
+      background-image: radial-gradient(circle at 50% 15%, var(--accent) 0%, transparent 55%);
+      filter: blur(32px);
+    }
+
+    body[data-paper-texture="royal_filigree_bg"] .bg-desk-pattern {
+      opacity: 0.16;
+      background-image:
+        radial-gradient(var(--accent) 1.5px, transparent 1.5px),
+        radial-gradient(var(--accent) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    body[data-paper-texture="clean_desk"] .bg-desk-pattern {
+      opacity: 0;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    .ornament-float {
+      animation: floatGentle 7s ease-in-out infinite;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .stationery-sheet { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body data-stationery="ivory_botanical" data-card-style="classic" data-paper-texture="linen" class="min-h-screen flex flex-col relative">
+  <!-- Ornamentos vetoriais decorativos de fundo -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print">
+    <div class="bg-desk-pattern absolute inset-0 transition-opacity duration-300"></div>
+    <svg class="ornament-float absolute top-20 left-[5%] w-24 h-24 opacity-20 st-accent-text" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M50 85C30 70 20 50 35 25C45 35 50 50 50 85Z" />
+      <path d="M50 85C70 70 80 50 65 25C55 35 50 50 50 85Z" />
+      <path d="M50 85V18" stroke-linecap="round" />
+    </svg>
+
+    <svg class="ornament-float absolute bottom-20 right-[6%] w-24 h-24 opacity-20 st-accent-text" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="50" cy="50" r="32" stroke-dasharray="4 4" />
+      <path d="M50 22L55 42L75 47L55 52L50 72L45 52L25 47L45 42L50 22Z" />
+    </svg>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Modal PIN do Organizador -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="stationery-sheet rounded-3xl max-w-sm w-full p-6">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider st-accent-text">Acesso Restrito</span>
+        <button type="button" onclick="closePinModal()" class="w-8 h-8 rounded-xl bg-black/10 font-bold text-sm">×</button>
+      </div>
+      <h2 class="font-editorial text-xl font-bold">Painel do Organizador</h2>
+      <p class="text-xs stationery-muted mt-1">
+        Digite o PIN para editar o modelo do convite, estilos e lista de convidados. (PIN inicial: <strong>1234</strong>)
+      </p>
+      <form onsubmit="submitOrganizerPin(event)" class="mt-4 space-y-3">
+        <input
+          id="pin-input"
+          type="password"
+          inputmode="numeric"
+          minlength="4"
+          maxlength="8"
+          required
+          placeholder="••••"
+          class="w-full px-4 py-3 rounded-xl bg-black/5 border st-accent-border text-center text-lg font-black tracking-[0.35em] focus:outline-none"
+        />
+        <button type="submit" class="w-full py-3 rounded-2xl st-accent-bg text-white font-extrabold text-sm shadow">
+          Desbloquear Painel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Barra Superior -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md text-white border-b border-white/10 no-print">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/35 flex items-center justify-center font-editorial font-bold text-sm shrink-0">
+          PV
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-extrabold truncate">PapelariaViva</span>
+            <span id="plan-badge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15 shrink-0">
+              Grátis (Até 15)
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Convites Digitais Estilo Papelaria &amp; Confirmação RSVP</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 w-full sm:w-auto">
+        <button
+          type="button"
+          id="btn-nav-invite"
+          onclick="switchScreen('invite')"
+          class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-slate-950 transition"
+        >
+          Ver Convite
+        </button>
+        <button
+          type="button"
+          id="btn-nav-organizer"
+          onclick="switchScreen('organizer')"
+          class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition"
+        >
+          🔒 Organizador
+        </button>
+        <button
+          type="button"
+          onclick="toggleProPass()"
+          class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-300 border border-emerald-400/35 transition"
+        >
+          Passe Pro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VISÃO 1: CONVITE ESTILO PAPELARIA (CONVIDADO)
+       ========================================================= -->
+  <main id="screen-invite" class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Cartão Principal Estilo Papelaria com Moldura Dupla -->
+    <article class="stationery-sheet rounded-3xl p-4 sm:p-6 relative">
+      <div class="stationery-inner-frame rounded-2xl p-6 sm:p-10 text-center relative">
+        <!-- Selo / Monograma / Ornamento Superior -->
+        <div id="invite-top-ornament" class="flex justify-center mb-3 st-accent-text"></div>
+
+        <div id="invite-header-line" class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] stationery-muted">
+          CONVIDAM PARA O SEU CASAMENTO
+        </div>
+
+        <h1 id="invite-names" class="font-script text-5xl sm:text-7xl st-accent-text mt-2 leading-tight">
+          Patrícia &amp; Victor
+        </h1>
+
+        <p id="invite-body-text" class="mt-3 text-sm stationery-muted max-w-md mx-auto leading-relaxed">
+          Com a bênção de Deus e de nossas famílias, convidamos você para celebrar este momento especial conosco.
+        </p>
+
+        <!-- Bloco Central Data / Local / Hora (estilo convite impresso) -->
+        <div class="mt-7 py-5 border-y st-accent-border grid grid-cols-3 gap-2 items-center">
+          <div class="text-right pr-2 sm:pr-4 border-r st-accent-border">
+            <div id="invite-left-label" class="text-[10px] font-extrabold uppercase tracking-widest stationery-muted">DATA</div>
+            <div id="invite-date-big" class="font-editorial text-sm sm:text-xl font-bold mt-0.5">19 ABRIL</div>
+            <div id="invite-year-sub" class="text-[11px] stationery-muted">2026</div>
+          </div>
+
+          <div class="px-1 sm:px-3">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest st-accent-text">LOCAL</div>
+            <div id="invite-venue-short" class="font-classic-serif italic text-xs sm:text-base font-bold mt-0.5 leading-snug">
+              Espaço Jardim
+            </div>
+            <div id="invite-dress-mini" class="text-[10px] stationery-muted mt-0.5">Traje: Esporte Fino</div>
+          </div>
+
+          <div class="text-left pl-2 sm:pl-4 border-l st-accent-border">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest stationery-muted">HORÁRIO</div>
+            <div id="invite-time-big" class="font-editorial text-sm sm:text-xl font-bold mt-0.5">ÀS 20:00</div>
+            <div class="text-[10px] stationery-muted mt-0.5">Pontualidade</div>
+          </div>
+        </div>
+
+        <p id="invite-address-line" class="mt-4 text-[11px] sm:text-xs uppercase tracking-wider stationery-muted">
+          AV. POMPÉIA, 1050 — POMPÉIA • SÃO PAULO - SP
+        </p>
+
+        <!-- Contagem Regressiva Compacta -->
+        <div class="mt-6 grid grid-cols-4 gap-2 max-w-sm mx-auto">
+          <div class="rounded-xl p-2 st-accent-soft border st-accent-border">
+            <div id="cd-d" class="text-base sm:text-xl font-black st-accent-text">00</div>
+            <div class="text-[9px] font-bold uppercase stationery-muted">Dias</div>
+          </div>
+          <div class="rounded-xl p-2 st-accent-soft border st-accent-border">
+            <div id="cd-h" class="text-base sm:text-xl font-black">00</div>
+            <div class="text-[9px] font-bold uppercase stationery-muted">Horas</div>
+          </div>
+          <div class="rounded-xl p-2 st-accent-soft border st-accent-border">
+            <div id="cd-m" class="text-base sm:text-xl font-black">00</div>
+            <div class="text-[9px] font-bold uppercase stationery-muted">Min</div>
+          </div>
+          <div class="rounded-xl p-2 st-accent-soft border st-accent-border">
+            <div id="cd-s" class="text-base sm:text-xl font-black">00</div>
+            <div class="text-[9px] font-bold uppercase stationery-muted">Seg</div>
+          </div>
+        </div>
+
+        <!-- Botões Principais -->
+        <div class="mt-7 flex flex-col sm:flex-row gap-2.5 justify-center">
+          <button
+            type="button"
+            onclick="openGoogleMaps()"
+            class="py-3 px-5 rounded-2xl border st-accent-border font-bold text-xs sm:text-sm hover:opacity-85 transition"
+          >
+            Ver no Mapa
+          </button>
+          <button
+            type="button"
+            onclick="scrollToRsvpForm()"
+            class="py-3 px-6 rounded-2xl st-accent-bg text-white font-extrabold text-xs sm:text-sm shadow transition"
+          >
+            Confirmar Presença
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Formulário RSVP -->
+    <section id="rsvp-box" class="stationery-sheet rounded-3xl p-5 sm:p-7">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-editorial text-lg font-bold">Confirme sua Presença</h2>
+          <p class="text-xs stationery-muted">Deixe seu nome e quantidade de acompanhantes.</p>
+        </div>
+        <span id="rsvp-limit-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full st-accent-soft st-accent-text">
+          0/15 Grátis
+        </span>
+      </div>
+
+      <form onsubmit="handleRsvpSubmit(event)" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Nome Completo *</label>
+            <input id="f-guest-name" type="text" required placeholder="Ex: Beatriz Oliveira" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Telefone / WhatsApp</label>
+            <input id="f-guest-phone" type="tel" placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Presença</label>
+            <select id="f-guest-status" class="w-full px-2.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm font-bold focus:outline-none">
+              <option value="Confirmado">Confirmado</option>
+              <option value="Talvez">Talvez</option>
+              <option value="Ausente">Não poderei ir</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Adultos</label>
+            <input id="f-guest-adults" type="number" min="1" max="10" value="1" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Crianças</label>
+            <input id="f-guest-children" type="number" min="0" max="10" value="0" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Recado especial</label>
+          <textarea id="f-guest-msg" rows="2" placeholder="Escreva uma mensagem carinhosa..." class="w-full px-3.5 py-2 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl st-accent-bg text-white font-extrabold text-sm shadow transition">
+          Enviar Confirmação
+        </button>
+      </form>
+    </section>
+
+    <!-- Pix Presentes + Mural de Recados -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <section class="stationery-sheet rounded-3xl p-5">
+        <h3 class="font-editorial text-sm font-bold uppercase tracking-wider mb-1">Presente via Pix</h3>
+        <p class="text-xs stationery-muted mb-3">Toque para copiar a chave do evento:</p>
+        <div class="p-2.5 rounded-xl bg-black/5 border st-accent-border flex items-center justify-between gap-2">
+          <span id="invite-pix-text" class="text-xs font-mono truncate">presentes@papelariaviva.com.br</span>
+          <button type="button" onclick="copyPix()" class="px-3 py-1.5 rounded-lg st-accent-bg text-white font-bold text-xs shrink-0">
+            Copiar
+          </button>
+        </div>
+      </section>
+
+      <section class="stationery-sheet rounded-3xl p-5">
+        <h3 class="font-editorial text-sm font-bold uppercase tracking-wider mb-2">Recados dos Convidados</h3>
+        <div id="invite-notes-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VISÃO 2: PAINEL DO ORGANIZADOR (3 PAINÉIS SEPARADOS)
+       ========================================================= -->
+  <main id="screen-organizer" class="relative z-10 hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 no-print">
+    <!-- Barra de PIN & Bloqueio -->
+    <div class="stationery-sheet rounded-2xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="text-xs">
+        <strong class="font-extrabold">Organizador Desbloqueado:</strong>
+        Use os painéis separados abaixo para configurar o convite, escolher entre 20+ modelos de cada estilo e gerenciar a lista de confirmação.
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <input id="new-pin-field" type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="Novo PIN" class="w-24 px-3 py-1.5 rounded-xl bg-black/5 border st-accent-border text-xs font-bold" />
+        <button type="button" onclick="changePin()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-black/10 hover:bg-black/15">Salvar PIN</button>
+        <button type="button" onclick="lockOrganizer()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white">Bloquear</button>
+      </div>
+    </div>
+
+    <!-- Navegação em 3 Painéis Separados -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+      <button
+        type="button"
+        id="btn-org-panel-config"
+        onclick="switchOrganizerPanel('config')"
+        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-extrabold st-accent-bg text-white shadow transition text-center"
+      >
+        1. Configuração do Convite
+      </button>
+      <button
+        type="button"
+        id="btn-org-panel-style"
+        onclick="switchOrganizerPanel('style')"
+        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold stationery-sheet hover:opacity-90 transition text-center"
+      >
+        2. Estilo &amp; Modelos (20+ cada)
+      </button>
+      <button
+        type="button"
+        id="btn-org-panel-guests"
+        onclick="switchOrganizerPanel('guests')"
+        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold stationery-sheet hover:opacity-90 transition text-center"
+      >
+        3. Lista de Confirmação
+      </button>
+    </div>
+
+    <!-- PAINEL SEPARADO 1: CONFIGURAÇÃO DO CONVITE -->
+    <section id="org-panel-config" class="stationery-sheet rounded-3xl p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b st-accent-border pb-3">
+        <div>
+          <h2 class="font-editorial text-xl font-bold">Configuração do Convite</h2>
+          <p class="text-xs stationery-muted">Defina textos, data, local, traje, contagem regressiva e chave Pix.</p>
+        </div>
+        <button type="button" onclick="switchScreen('invite')" class="px-3.5 py-2 rounded-xl st-accent-bg text-white font-bold text-xs">
+          Visualizar no Convite
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Chamada Superior</label>
+          <input id="ed-header-line" type="text" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Nomes / Homenageado</label>
+          <input id="ed-names" type="text" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm font-bold" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Texto do Convite</label>
+        <textarea id="ed-body" rows="2" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Data Destaque</label>
+          <input id="ed-date-big" type="text" oninput="syncEditor()" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Ano / Subtítulo</label>
+          <input id="ed-year-sub" type="text" oninput="syncEditor()" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Horário</label>
+          <input id="ed-time-big" type="text" oninput="syncEditor()" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Local (Destaque)</label>
+          <input id="ed-venue-short" type="text" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Traje</label>
+          <input id="ed-dress" type="text" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Endereço Completo</label>
+        <input id="ed-address" type="text" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Data Alvo (Contagem Regressiva)</label>
+          <input id="ed-target-date" type="datetime-local" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">Chave Pix (Presentes)</label>
+          <input id="ed-pix" type="text" oninput="syncEditor()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs sm:text-sm" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL SEPARADO 2: ESTILO & MODELOS (20+ MODELOS CADA) -->
+    <section id="org-panel-style" class="hidden stationery-sheet rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b st-accent-border pb-3">
+        <div>
+          <h2 class="font-editorial text-xl font-bold">Estilo, Papelaria &amp; Modelos (20+ cada)</h2>
+          <p class="text-xs stationery-muted">Escolha entre 20 modelos de papelaria, 20 estilos de cartão/moldura e 20 fundos/texturas.</p>
+        </div>
+        <span class="text-[11px] font-extrabold px-3 py-1 rounded-full st-accent-soft st-accent-text">
+          20+ Modelos Disponíveis
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">
+            Modelos de Papelaria (20)
+          </label>
+          <select id="ed-stationery" onchange="onStationeryModelChange(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs font-bold">
+            <option value="ivory_botanical">01. Casamento Creme &amp; Folhagem (Grátis)</option>
+            <option value="navy_gold">02. Marinho &amp; Dourado 50 Anos (Pro)</option>
+            <option value="royal_floral">03. Coroa &amp; Moldura Floral 15 Anos (Pro)</option>
+            <option value="blush_fifteen">04. Rosê Cintilante 15 Anos (Pro)</option>
+            <option value="sakura_classic">05. Flor de Cerejeira Clássico (Grátis)</option>
+            <option value="balloon_celebration">06. Balões Rosê Celebração (Pro)</option>
+            <option value="indigo_roses">07. Rosas Azuis &amp; Script (Grátis)</option>
+            <option value="graduation_gala">08. Formatura / Jantar Clássico (Grátis)</option>
+            <option value="sage_eucalyptus">09. Eucalipto Sálvia Botânico (Grátis)</option>
+            <option value="burgundy_velvet">10. Borgonha &amp; Ouro Real (Pro)</option>
+            <option value="champagne_pearl">11. Champanhe Pérola Clássico (Grátis)</option>
+            <option value="lavender_dream">12. Lavanda Suave Provençal (Grátis)</option>
+            <option value="terracotta_boho">13. Terracota Boho Chic (Pro)</option>
+            <option value="emerald_crown">14. Esmeralda &amp; Coroa Dourada (Pro)</option>
+            <option value="powder_blue_baby">15. Azul Celeste Chá / Batizado (Grátis)</option>
+            <option value="peach_sorbet">16. Pêssego Aquarela Festa (Grátis)</option>
+            <option value="obsidian_monogram">17. Ônix &amp; Monograma Dourado (Pro)</option>
+            <option value="olive_crest">18. Oliva &amp; Brasão Clássico (Grátis)</option>
+            <option value="rose_quartz_script">19. Quartzo Rosa Caligráfico (Pro)</option>
+            <option value="antique_parchment">20. Pergaminho Antigo Editorial (Grátis)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">
+            Estilos de Cartão &amp; Moldura (20)
+          </label>
+          <select id="ed-card-style" onchange="onCardStyleChange(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs font-bold">
+            <option value="classic">01. Clássico Moldura Dupla (Grátis)</option>
+            <option value="double_filigree">02. Filigrana Dupla (Grátis)</option>
+            <option value="gold_foil_frame">03. Borda Dourada Foil (Pro)</option>
+            <option value="corner_brackets">04. Cantoneiras Clássicas (Grátis)</option>
+            <option value="dashed_atelier">05. Pontilhado Ateliê (Grátis)</option>
+            <option value="dotted_keep">06. Pontos Finos (Grátis)</option>
+            <option value="arch_top">07. Topo em Arco Romano (Pro)</option>
+            <option value="arch_inner">08. Moldura Interna em Arco (Pro)</option>
+            <option value="chamfer_corners">09. Cantos Chanfrados (Grátis)</option>
+            <option value="ribbon_top">10. Faixa Superior Destaque (Grátis)</option>
+            <option value="side_bars">11. Colunas Laterais (Grátis)</option>
+            <option value="top_bottom_rule">12. Filetes Superior e Inferior (Grátis)</option>
+            <option value="deckle_shadow">13. Sombra deslocada Papelaria (Pro)</option>
+            <option value="elevated_soft">14. Elevação Suave (Grátis)</option>
+            <option value="minimal_flat">15. Minimalista Limpo (Grátis)</option>
+            <option value="glass_vellum">16. Papel Vegetal Translúcido (Pro)</option>
+            <option value="wax_seal_accent">17. Moldura Selo Real (Pro)</option>
+            <option value="editorial_serif">18. Editorial Clássico (Grátis)</option>
+            <option value="botanical_pill">19. Cantos Arredondados Botânico (Grátis)</option>
+            <option value="royal_crest_frame">20. Moldura Brasão Duplo (Pro)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider stationery-muted mb-1">
+            Fundos &amp; Acabamentos (20)
+          </label>
+          <select id="ed-texture" onchange="onTextureChange(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-black/5 border st-accent-border text-xs font-bold">
+            <option value="linen">01. Linho Clássico (Grátis)</option>
+            <option value="glitter">02. Brilho Dourado / Cintilante (Pro)</option>
+            <option value="crosshatch">03. Trama Cruzada de Papel (Grátis)</option>
+            <option value="polka_dots">04. Poá Delicado (Grátis)</option>
+            <option value="micro_grid">05. Malha Geométrica Fina (Grátis)</option>
+            <option value="diagonal_stripes">06. Listras Diagonais (Grátis)</option>
+            <option value="herringbone_wave">07. Pontilhado Ondulado (Grátis)</option>
+            <option value="aurora_wash">08. Aurora Suave (Pro)</option>
+            <option value="watercolor_bloom">09. Aquarela Suave (Pro)</option>
+            <option value="confetti_gold">10. Confete Dourado Festa (Pro)</option>
+            <option value="botanical_vines">11. Pontos Botânicos (Grátis)</option>
+            <option value="chamfer_lattice">12. Mosaico Geométrico (Grátis)</option>
+            <option value="soft_damask">13. Damasco Suave (Grátis)</option>
+            <option value="starlight_dust">14. Poeira Estrelada (Pro)</option>
+            <option value="pastel_rings">15. Anéis Clássicos (Grátis)</option>
+            <option value="zen_lines">16. Linhas Horizontais (Grátis)</option>
+            <option value="champagne_mist">17. Névoa Champanhe (Pro)</option>
+            <option value="royal_filigree_bg">18. Filigrana de Fundo (Grátis)</option>
+            <option value="clean_desk">19. Mesa Lisa Sem Textura (Grátis)</option>
+            <option value="linen_classic_plus">20. Linho Editorial (Grátis)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-black/5 border st-accent-border text-xs stationery-muted flex flex-wrap items-center justify-between gap-2">
+        <span><strong>Dica:</strong> Você pode clicar em qualquer modelo acima e ir direto em <em>Ver Convite</em> para conferir o resultado em tempo real.</span>
+        <button type="button" onclick="switchScreen('invite')" class="px-3.5 py-1.5 rounded-xl st-accent-bg text-white font-bold text-xs">
+          Ver Convite Agora
+        </button>
+      </div>
+    </section>
+
+    <!-- PAINEL SEPARADO 3: LISTA DE CONFIRMAÇÃO -->
+    <section id="org-panel-guests" class="hidden space-y-5">
+      <!-- Métricas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="stationery-sheet rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider stationery-muted">Respostas</div>
+          <div id="st-responses" class="text-2xl font-black mt-1">0</div>
+        </div>
+        <div class="stationery-sheet rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider stationery-muted">Adultos</div>
+          <div id="st-adults" class="text-2xl font-black st-accent-text mt-1">0</div>
+        </div>
+        <div class="stationery-sheet rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider stationery-muted">Crianças</div>
+          <div id="st-children" class="text-2xl font-black mt-1">0</div>
+        </div>
+        <div class="stationery-sheet rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider stationery-muted">Total Presentes</div>
+          <div id="st-total" class="text-2xl font-black text-emerald-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="stationery-sheet rounded-3xl p-5 sm:p-7 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Lista de Confirmação (RSVP)</h2>
+            <p class="text-xs stationery-muted">Acompanhe confirmados, acompanhantes e recados enviados pelos convidados.</p>
+          </div>
+          <button type="button" onclick="copyDoorList()" class="px-3.5 py-2 rounded-xl st-accent-bg text-white font-bold text-xs">
+            Copiar Lista da Portaria
+          </button>
+        </div>
+        <div id="org-guests-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1 flex-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = 'papelaria_viva_v1';
+    const FREE_CAP = 15;
+    const PRO_MODELS = [
+      'navy_gold', 'royal_floral', 'blush_fifteen', 'balloon_celebration',
+      'burgundy_velvet', 'terracotta_boho', 'emerald_crown', 'obsidian_monogram', 'rose_quartz_script'
+    ];
+    const PRO_CARD_STYLES = [
+      'gold_foil_frame', 'arch_top', 'arch_inner', 'deckle_shadow', 'glass_vellum', 'wax_seal_accent', 'royal_crest_frame'
+    ];
+    const PRO_TEXTURES = [
+      'glitter', 'aurora_wash', 'watercolor_bloom', 'confetti_gold', 'starlight_dust', 'champagne_mist'
+    ];
+
+    const app = {
+      screen: 'invite',
+      orgPanel: 'config',
+      isPro: false,
+      unlocked: false,
+      pin: '1234',
+      invite: {
+        stationery: 'ivory_botanical',
+        cardStyle: 'classic',
+        texture: 'linen',
+        headerLine: 'CONVIDAM PARA O SEU CASAMENTO',
+        names: 'Patrícia & Victor',
+        body: 'Com a bênção de Deus e de nossas famílias, convidamos você para celebrar este momento especial conosco.',
+        dateBig: '19 ABRIL',
+        yearSub: '2026',
+        timeBig: 'ÀS 20:00',
+        venueShort: 'Espaço Jardim',
+        dress: 'Traje: Esporte Fino',
+        address: 'AV. POMPÉIA, 1050 — POMPÉIA • SÃO PAULO - SP',
+        targetDate: '2026-12-19T20:00',
+        pix: 'presentes@papelariaviva.com.br'
+      },
+      guests: [
+        {
+          id: 'g-1',
+          name: 'Juliana & Fernando',
+          phone: '(11) 98765-4321',
+          status: 'Confirmado',
+          adults: 2,
+          children: 0,
+          message: 'Felicidades mil ao casal! Estaremos lá.'
+        }
+      ]
+    };
+
+    function toast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const cls = {
+        success: 'bg-emerald-950 text-emerald-200 border-emerald-400/40',
+        warning: 'bg-amber-950 text-amber-200 border-amber-400/40',
+        info: 'bg-slate-900 text-white border-white/15'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          isPro: app.isPro,
+          pin: app.pin,
+          invite: app.invite,
+          guests: app.guests
+        }));
+      } catch (_) {}
+    }
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.isPro === 'boolean') app.isPro = d.isPro;
+        if (typeof d.pin === 'string' && d.pin.length >= 4) app.pin = d.pin;
+        if (d.invite) app.invite = { ...app.invite, ...d.invite };
+        if (Array.isArray(d.guests)) app.guests = d.guests;
+      } catch (_) {}
+    }
+
+    function getOrnamentSvg(model) {
+      if (model === 'royal_floral') {
+        return `<svg class="w-10 h-8" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 32L14 14L26 24L32 10L38 24L50 14L56 32H8Z" stroke-linejoin="round"/><circle cx="32" cy="8" r="2.2" fill="currentColor"/></svg>`;
+      }
+      if (model === 'graduation_gala') {
+        return `<svg class="w-11 h-8" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 16L32 6L56 16L32 26L8 16Z" stroke-linejoin="round"/><path d="M18 22V31C18 34 46 34 46 31V22"/></svg>`;
+      }
+      if (model === 'balloon_celebration') {
+        return `<svg class="w-10 h-9" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="22" cy="18" rx="9" ry="12"/><ellipse cx="42" cy="18" rx="9" ry="12"/><path d="M22 30C20 36 24 40 22 44M42 30C44 36 40 40 42 44" stroke-linecap="round"/></svg>`;
+      }
+      return `<svg class="w-10 h-7" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 30C20 28 10 20 12 10C20 12 28 18 32 30Z"/><path d="M32 30C44 28 54 20 52 10C44 12 36 18 32 30Z"/><path d="M32 30V8" stroke-linecap="round"/></svg>`;
+    }
+
+    function applyPaperStyles() {
+      document.body.setAttribute('data-stationery', app.invite.stationery || 'ivory_botanical');
+      document.body.setAttribute('data-card-style', app.invite.cardStyle || 'classic');
+      document.body.setAttribute('data-paper-texture', app.invite.texture || 'linen');
+      const ornamentEl = document.getElementById('invite-top-ornament');
+      if (ornamentEl) ornamentEl.innerHTML = getOrnamentSvg(app.invite.stationery);
+    }
+
+    function confirmedPeopleCount() {
+      return app.guests
+        .filter((g) => g.status === 'Confirmado')
+        .reduce((sum, g) => sum + Number(g.adults || 0) + Number(g.children || 0), 0);
+    }
+
+    function updatePlanUi() {
+      const badge = document.getElementById('plan-badge');
+      const limitPill = document.getElementById('rsvp-limit-pill');
+      const total = confirmedPeopleCount();
+
+      if (app.isPro) {
+        badge.textContent = 'Passe Pro (Ilimitado)';
+        badge.className = 'text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 shrink-0';
+        if (limitPill) limitPill.textContent = `${total} Confirmados (Pro)`;
+      } else {
+        badge.textContent = 'Grátis (Até 15)';
+        badge.className = 'text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15 shrink-0';
+        if (limitPill) limitPill.textContent = `${total}/${FREE_CAP} Grátis`;
+      }
+    }
+
+    function toggleProPass() {
+      app.isPro = !app.isPro;
+      if (!app.isPro) {
+        if (PRO_MODELS.includes(app.invite.stationery)) app.invite.stationery = 'ivory_botanical';
+        if (PRO_CARD_STYLES.includes(app.invite.cardStyle)) app.invite.cardStyle = 'classic';
+        if (PRO_TEXTURES.includes(app.invite.texture)) app.invite.texture = 'linen';
+      }
+      save();
+      applyPaperStyles();
+      updatePlanUi();
+      if (app.screen === 'organizer') renderOrganizer();
+      else renderInvite();
+      toast(
+        app.isPro ? 'Passe Pro ativado! Todos os modelos e convidados ilimitados liberados.' : 'Modo Grátis ativo (até 15 convidados).',
+        'info'
+      );
+    }
+
+    function updateOrgLockLabel() {
+      const btn = document.getElementById('btn-nav-organizer');
+      if (!btn) return;
+      const active = app.screen === 'organizer';
+      btn.textContent = `${app.unlocked ? '🔓' : '🔒'} Organizador`;
+      btn.className = active
+        ? 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-slate-950 transition'
+        : 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition';
+    }
+
+    function openPinModal() {
+      const m = document.getElementById('pin-modal');
+      const inp = document.getElementById('pin-input');
+      m.classList.remove('hidden');
+      if (inp) {
+        inp.value = '';
+        setTimeout(() => inp.focus(), 50);
+      }
+    }
+
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function submitOrganizerPin(e) {
+      e.preventDefault();
+      const val = String(document.getElementById('pin-input').value || '').trim();
+      if (val !== app.pin) {
+        toast('PIN incorreto! Tente novamente.', 'warning');
+        return;
+      }
+      app.unlocked = true;
+      closePinModal();
+      switchScreen('organizer');
+      toast('Painel do Organizador desbloqueado!', 'success');
+    }
+
+    function changePin() {
+      const val = String(document.getElementById('new-pin-field').value || '').trim();
+      if (!/^\d{4,8}$/.test(val)) {
+        toast('Use de 4 a 8 números para o PIN.', 'warning');
+        return;
+      }
+      app.pin = val;
+      document.getElementById('new-pin-field').value = '';
+      save();
+      toast('PIN atualizado!', 'success');
+    }
+
+    function lockOrganizer() {
+      app.unlocked = false;
+      switchScreen('invite');
+      toast('Painel bloqueado.', 'info');
+    }
+
+    function switchScreen(target) {
+      if (target === 'organizer' && !app.unlocked) {
+        openPinModal();
+        return;
+      }
+      app.screen = target;
+      document.getElementById('screen-invite').classList.toggle('hidden', target !== 'invite');
+      document.getElementById('screen-organizer').classList.toggle('hidden', target !== 'organizer');
+
+      const btnInv = document.getElementById('btn-nav-invite');
+      updateOrgLockLabel();
+
+      if (target === 'invite') {
+        btnInv.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-slate-950 transition';
+        renderInvite();
+      } else {
+        btnInv.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition';
+        renderOrganizer();
+      }
+    }
+
+    function onStationeryModelChange(model) {
+      if (PRO_MODELS.includes(model) && !app.isPro) {
+        toast('Este modelo é do Passe Pro! Clique em "Passe Pro" no topo para testar.', 'warning');
+        document.getElementById('ed-stationery').value = app.invite.stationery;
+        return;
+      }
+      app.invite.stationery = model;
+      applyPaperStyles();
+      save();
+    }
+
+    function onCardStyleChange(style) {
+      if (PRO_CARD_STYLES.includes(style) && !app.isPro) {
+        toast('Este estilo de cartão é do Passe Pro! Clique em "Passe Pro" no topo para testar.', 'warning');
+        document.getElementById('ed-card-style').value = app.invite.cardStyle;
+        return;
+      }
+      app.invite.cardStyle = style;
+      applyPaperStyles();
+      save();
+    }
+
+    function onTextureChange(tex) {
+      if (PRO_TEXTURES.includes(tex) && !app.isPro) {
+        toast('Este fundo/acabamento é exclusivo do Passe Pro!', 'warning');
+        document.getElementById('ed-texture').value = app.invite.texture;
+        return;
+      }
+      app.invite.texture = tex;
+      applyPaperStyles();
+      save();
+    }
+
+    function switchOrganizerPanel(panelName) {
+      app.orgPanel = panelName;
+      ['config', 'style', 'guests'].forEach((p) => {
+        const el = document.getElementById(`org-panel-${p}`);
+        const btn = document.getElementById(`btn-org-panel-${p}`);
+        if (el) el.classList.toggle('hidden', p !== panelName);
+        if (btn) {
+          btn.className = p === panelName
+            ? 'py-3 px-4 rounded-2xl text-xs sm:text-sm font-extrabold st-accent-bg text-white shadow transition text-center'
+            : 'py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold stationery-sheet hover:opacity-90 transition text-center';
+        }
+      });
+    }
+
+    function renderInvite() {
+      applyPaperStyles();
+      updatePlanUi();
+      const iv = app.invite;
+      document.getElementById('invite-header-line').textContent = iv.headerLine;
+      document.getElementById('invite-names').textContent = iv.names;
+      document.getElementById('invite-body-text').textContent = iv.body;
+      document.getElementById('invite-date-big').textContent = iv.dateBig;
+      document.getElementById('invite-year-sub').textContent = iv.yearSub;
+      document.getElementById('invite-time-big').textContent = iv.timeBig;
+      document.getElementById('invite-venue-short').textContent = iv.venueShort;
+      document.getElementById('invite-dress-mini').textContent = iv.dress;
+      document.getElementById('invite-address-line').textContent = iv.address;
+      document.getElementById('invite-pix-text').textContent = iv.pix;
+
+      const notes = app.guests.filter((g) => g.message && g.message.trim());
+      const notesBox = document.getElementById('invite-notes-list');
+      if (!notes.length) {
+        notesBox.innerHTML = `<div class="text-xs stationery-muted">Nenhum recado ainda.</div>`;
+      } else {
+        notesBox.innerHTML = notes.map((g) => `
+          <div class="p-2.5 rounded-xl bg-black/5 border st-accent-border">
+            <div class="text-xs font-extrabold">${esc(g.name)}</div>
+            <div class="text-xs stationery-muted mt-0.5">${esc(g.message)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openGoogleMaps() {
+      const q = encodeURIComponent(app.invite.address || app.invite.venueShort || '');
+      if (!q) return;
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function scrollToRsvpForm() {
+      document.getElementById('rsvp-box')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyPix() {
+      const val = app.invite.pix || '';
+      if (!val) return;
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('Chave Pix copiada!', 'success');
+    }
+
+    function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('f-guest-status').value;
+      const adults = Math.max(1, Number(document.getElementById('f-guest-adults').value || 1));
+      const children = Math.max(0, Number(document.getElementById('f-guest-children').value || 0));
+
+      if (!app.isPro && status === 'Confirmado') {
+        if (confirmedPeopleCount() + adults + children > FREE_CAP) {
+          toast(`Limite de ${FREE_CAP} convidados do plano grátis atingido! Ative o Passe Pro para liberar.`, 'warning');
+          return;
+        }
+      }
+
+      app.guests.unshift({
+        id: `g-${Date.now()}`,
+        name: document.getElementById('f-guest-name').value.trim(),
+        phone: document.getElementById('f-guest-phone').value.trim(),
+        status,
+        adults,
+        children,
+        message: document.getElementById('f-guest-msg').value.trim()
+      });
+
+      save();
+      e.target.reset();
+      renderInvite();
+      toast('Presença confirmada! Obrigado.', 'success');
+    }
+
+    function renderOrganizer() {
+      updatePlanUi();
+      switchOrganizerPanel(app.orgPanel || 'config');
+      const iv = app.invite;
+      document.getElementById('ed-stationery').value = iv.stationery;
+      document.getElementById('ed-card-style').value = iv.cardStyle || 'classic';
+      document.getElementById('ed-texture').value = iv.texture;
+      document.getElementById('ed-header-line').value = iv.headerLine;
+      document.getElementById('ed-names').value = iv.names;
+      document.getElementById('ed-body').value = iv.body;
+      document.getElementById('ed-date-big').value = iv.dateBig;
+      document.getElementById('ed-year-sub').value = iv.yearSub;
+      document.getElementById('ed-time-big').value = iv.timeBig;
+      document.getElementById('ed-venue-short').value = iv.venueShort;
+      document.getElementById('ed-dress').value = iv.dress;
+      document.getElementById('ed-address').value = iv.address;
+      document.getElementById('ed-target-date').value = iv.targetDate;
+      document.getElementById('ed-pix').value = iv.pix;
+
+      const conf = app.guests.filter((g) => g.status === 'Confirmado');
+      const ad = conf.reduce((s, g) => s + Number(g.adults || 0), 0);
+      const ch = conf.reduce((s, g) => s + Number(g.children || 0), 0);
+
+      document.getElementById('st-responses').textContent = String(app.guests.length);
+      document.getElementById('st-adults').textContent = String(ad);
+      document.getElementById('st-children').textContent = String(ch);
+      document.getElementById('st-total').textContent = String(ad + ch);
+
+      const list = document.getElementById('org-guests-list');
+      if (!app.guests.length) {
+        list.innerHTML = `<div class="p-6 text-center text-xs stationery-muted">Nenhuma resposta ainda.</div>`;
+        return;
+      }
+
+      list.innerHTML = app.guests.map((g) => `
+        <div class="p-3.5 rounded-2xl bg-black/5 border st-accent-border flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-extrabold">${esc(g.name)}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                g.status === 'Confirmado' ? 'bg-emerald-500/20 text-emerald-700' : 'bg-black/10 stationery-muted'
+              }">${esc(g.status)}</span>
+            </div>
+            <div class="text-xs stationery-muted mt-0.5">${g.adults} adulto(s) • ${g.children} criança(s)${g.phone ? ` • ${esc(g.phone)}` : ''}</div>
+            ${g.message ? `<div class="text-xs italic stationery-muted mt-1">"${esc(g.message)}"</div>` : ''}
+          </div>
+          <button type="button" onclick="removeGuest('${g.id}')" class="text-rose-600 font-bold text-xs px-2 py-1">×</button>
+        </div>
+      `).join('');
+    }
+
+    function syncEditor() {
+      app.invite.headerLine = document.getElementById('ed-header-line').value.trim();
+      app.invite.names = document.getElementById('ed-names').value.trim() || 'Evento';
+      app.invite.body = document.getElementById('ed-body').value.trim();
+      app.invite.dateBig = document.getElementById('ed-date-big').value.trim();
+      app.invite.yearSub = document.getElementById('ed-year-sub').value.trim();
+      app.invite.timeBig = document.getElementById('ed-time-big').value.trim();
+      app.invite.venueShort = document.getElementById('ed-venue-short').value.trim();
+      app.invite.dress = document.getElementById('ed-dress').value.trim();
+      app.invite.address = document.getElementById('ed-address').value.trim();
+      app.invite.targetDate = document.getElementById('ed-target-date').value;
+      app.invite.pix = document.getElementById('ed-pix').value.trim();
+      save();
+    }
+
+    function removeGuest(id) {
+      app.guests = app.guests.filter((g) => g.id !== id);
+      save();
+      renderOrganizer();
+    }
+
+    function copyDoorList() {
+      const conf = app.guests.filter((g) => g.status === 'Confirmado');
+      if (!conf.length) {
+        toast('Nenhum convidado confirmado.', 'info');
+        return;
+      }
+      const txt = conf.map((g, i) => `${i + 1}. ${g.name} (${g.adults}A / ${g.children}C)`).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = `CONFIRMADOS — ${app.invite.names}\n\n${txt}`;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('Lista copiada!', 'success');
+    }
+
+    function tickCountdown() {
+      const end = new Date(app.invite.targetDate || '2026-12-19T20:00').getTime();
+      const diff = Math.max(0, end - Date.now());
+      const p = (n) => String(n).padStart(2, '0');
+      const d = document.getElementById('cd-d');
+      const h = document.getElementById('cd-h');
+      const m = document.getElementById('cd-m');
+      const s = document.getElementById('cd-s');
+      if (d) d.textContent = p(Math.floor(diff / 86400000));
+      if (h) h.textContent = p(Math.floor((diff / 3600000) % 24));
+      if (m) m.textContent = p(Math.floor((diff / 60000) % 60));
+      if (s) s.textContent = p(Math.floor((diff / 1000) % 60));
+    }
+
+    (function init() {
+      load();
+      applyPaperStyles();
+      updatePlanUi();
+      updateOrgLockLabel();
+      switchScreen('invite');
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
